@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة مدرسة مجمع أبي بكر الصديق</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0a1d37;
+            --accent: #d4af37; 
+            --glass: rgba(255, 255, 255, 0.95);
+            --gradient: linear-gradient(135deg, #0a1d37 0%, #1a3a5f 100%);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kufam', sans-serif; }
+
+        body { background-color: #f0f2f5; color: var(--primary); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- Header --- */
+        header {
+            background: var(--gradient);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .school-info { display: flex; align-items: center; gap: 20px; }
+        .logo-img {
+            width: 85px; height: 85px; border-radius: 50%; border: 3px solid var(--accent);
+            background: white; padding: 5px; transition: var(--transition);
+        }
+        .school-info h1 { font-size: 1.4rem; font-weight: 900; }
+
+        /* --- شريط الأنباء المتحرك --- */
+        .ticker-wrap {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-weight: 700;
+        }
+        .ticker {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+            padding-right: 100%;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: url('https://www.transparenttextures.com/patterns/graphy.png'), var(--gradient);
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: -100px;
+        }
+        .hero h2 { font-size: 2.2rem; text-shadow: 2px 4px 10px rgba(0,0,0,0.3); }
+
+        /* --- Search Card --- */
+        .search-wrapper { max-width: 1000px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 10; }
+        .search-card {
+            background: var(--glass); padding: 40px; border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.2);
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px;
+        }
+        .full-width { grid-column: span 2; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 12px;
+            font-size: 1rem; transition: var(--transition);
+        }
+        .search-btn {
+            grid-column: span 2; background: var(--primary); color: var(--accent);
+            padding: 15px; border: none; border-radius: 15px; font-size: 1.2rem;
+            font-weight: 900; cursor: pointer; transition: var(--transition);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        /* --- كارت الجلوس المطور --- */
+        #result-display {
+            display: none; grid-column: span 2; background: #fff; padding: 30px;
+            border-radius: 20px; border-right: 8px solid var(--accent); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative; overflow: hidden;
+        }
+        .official-seal {
+            position: absolute; top: 15px; left: 20px; border: 3px double var(--accent);
+            color: var(--accent); padding: 8px; border-radius: 50%; transform: rotate(-15deg);
+            font-weight: 900; font-size: 0.7rem; text-align: center; opacity: 0.6; pointer-events: none;
+        }
+        .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; margin: 20px 0; }
+        .result-box h4 { font-size: 0.8rem; color: #777; margin-bottom: 5px; }
+        .result-box p { font-weight: 900; font-size: 1.1rem; color: var(--primary); }
+
+        .print-actions { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .btn-print {
+            background: #27ae60; color: white; padding: 10px 25px; border-radius: 10px;
+            border: none; cursor: pointer; font-weight: bold; transition: 0.3s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-print:hover { background: #219150; transform: translateY(-2px); }
+
+        /* --- Schedules Section --- */
+        .schedules { padding: 150px 8% 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px; }
+        .table-container { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.06); border-top: 6px solid var(--accent); }
+        .table-header { background: var(--primary); color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .table-header h3 { font-size: 1.1rem; }
+        .non-gpa { border-top: 6px solid #2ecc71; }
+        .non-gpa-header { background: #1e3a34; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f8f9fa; padding: 15px; font-weight: 900; border-bottom: 2px solid #eee; font-size: 0.9rem; }
+        td { padding: 12px; text-align: center; border-bottom: 1px solid #f1f1f1; font-size: 0.9rem; font-weight: 600; }
+
+        footer { background: var(--primary); color: white; padding: 50px 8% 30px; text-align: center; }
+        .social-card {
+            display: inline-flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05);
+            padding: 12px 25px; border-radius: 50px; text-decoration: none; color: white;
+            border: 1px solid rgba(212, 175, 55, 0.2); margin-bottom: 30px;
+        }
+    @media print {
+    /* 1. إعدادات الورقة بالعرض */
+    @page { 
+        size: landscape; 
+        margin: 0 !important; 
+    }
+
+    /* 2. إخفاء كل شيء في الصفحة بدون استثناء */
+    html, body, body * {
+        visibility: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+    }
+
+    /* 3. إظهار الكارت فقط وكل ما بداخله */
+    #result-display, #result-display * {
+        visibility: visible !important;
+        display: block !important;
+    }
+
+    /* 4. تثبيت الكارت في منتصف الورقة وتكبيره */
+    #result-display {
+        position: fixed !important; /* ليفصل نفسه عن أي عنصر أب */
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) scale(1.2) !important;
+        width: 85% !important;
+        max-width: 850px !important;
+        border: 2px solid #000 !important;
+        padding: 40px !important;
+        background-color: white !important;
+        z-index: 99999 !important;
+    }
+
+    /* إخفاء الأزرار نهائياً */
+    .print-actions, .btn-print, .search-btn {
+        display: none !important;
+    }
+    }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="school-info">
+            <img src="mm.jpeg" alt="Logo" class="logo-img">
+            <div>
+                <h1>مدرسة مجمع أبي بكر الصديق</h1>
+                <p style="color: var(--accent); font-size: 0.7rem; font-weight: bold;">للتعليم الأساسي - القليوبية</p>
+            </div>
+        </div>
+        <div style="font-weight: bold;">2025 - 2026</div>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <i class="fas fa-exclamation-triangle"></i> الحضور قبل الامتحان بـ 15 دقيقة • 
+            <i class="fas fa-mobile-alt"></i> ممنوع اصطحاب الهاتف المحمول في الامتحانات • 
+            <i class="fas fa-heart"></i> مع تمنياتنا لكم بالنجاح والتوفيق - إدارة المجمع • 
+        </div>
+    </div>
+
+    <section class="hero">
+        <h2>جداول امتحانات الفصل الدراسي الثاني</h2>
+        <p>آخر العام ٢٠٢٥ / ٢٠٢٦ م (رسمي)</p>
+    </section>
+
+    <div class="search-wrapper">
+        <div class="search-card">
+            <div class="input-group full-width">
+                <label><i class="fas fa-user-graduate"></i> اسم الطالب رباعي</label>
+                <input type="text" id="student-name" placeholder="أدخل اسم الطالب رباعياً">
+            </div>
+            <div class="input-group full-width">
+                <label><i class="fas fa-layer-group"></i> المرحلة الدراسية</label>
+                <select id="student-stage">
+                    <option value="">اختر الصف الدراسي</option>
+                    <option>الثالث الابتدائي</option>
+                    <option>الرابع الابتدائي</option>
+                    <option>الخامس الابتدائي</option>
+                    <option>السادس الابتدائي</option>
+                    <option>الأول الإعدادي</option>
+                    <option>الثاني الإعدادي</option>
+                </select>
+            </div>
+            <button class="search-btn" id="search-btn" onclick="searchStudent()">
+                <i class="fas fa-search"></i> عرض بيانات اللجنة ورقم الجلوس
+            </button>
+
+            <div id="result-display">
+                <div class="official-seal">
+                    مجمع أبي بكر<br>إلكتروني معتمد
+                </div>
+                <div style="text-align: right; border-bottom: 2px solid var(--accent); margin-bottom: 20px; padding-bottom: 10px;">
+                    <h3 style="color: var(--primary); font-size: 1.2rem;">بطاقة دخول الامتحان (رسمية)</h3>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; color: #555;">اسم الطالب: <span id="res-name" style="font-weight: bold; color: #000; font-size: 1.1rem;">---</span></p>
+                    <p style="font-size: 0.9rem; color: #555;">الصف الدراسي: <span id="res-stage-text" style="font-weight: bold; color: #000;">---</span></p>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-box"><h4>رقم الجلوس</h4><p id="res-seat" style="color: #c0392b;">---</p></div>
+                    <div class="result-box" style="border-right: 1px solid #eee; border-left: 1px solid #eee;"><h4>مقر اللجنة</h4><p id="res-center">---</p></div>
+                    <div class="result-box"><h4>رقم اللجنة</h4><p id="res-room">---</p></div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 15px; border-top: 1px dashed #ccc;">
+                    <div style="font-size: 0.75rem; color: #666; line-height: 1.8;">
+                        <p><i class="fas fa-check-circle"></i> البيانات معتمدة من قاعدة بيانات المدرسة.</p>
+                        <p><i class="fas fa-check-circle"></i> يرجى إحضار هذه البطاقة يوم الامتحان.</p>
+                        <p>تاريخ الاستخراج: <span id="res-date">2026/04/26</span></p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-qrcode" style="font-size: 3rem; color: #333;"></i>
+                        <p style="font-size: 0.5rem; margin-top: 5px; font-weight: bold;">تأكيد إلكتروني</p>
+                    </div>
+                </div>
+
+                <div class="print-actions">
+                    <button class="btn-print" onclick="window.print()">
+                        <i class="fas fa-print"></i> طباعة بطاقة الجلوس
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="schedules">
+        
+        <div class="table-container">
+            <div class="table-header">
+                <h3>الثالث الابتدائي (صباحي)</h3>
+                <span><i class="far fa-clock"></i> 08:00 ص</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية والخط</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>الرياضيات</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>اللغة الأجنبية</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>الرابع والخامس والسادس الابتدائي (صباحي)</h3>
+                <span><i class="far fa-clock"></i> 08:00 ص</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية</td><td>ساعتان ونصف</td><td>08:00 - 10:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>العلوم</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>اللغة الإنجليزية</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                    <tr><td>الثلاثاء 19/5/2026</td><td>الرياضيات</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                    <tr><td>الأربعاء 20/5/2026</td><td>الدراسات الاجتماعية</td><td>ساعة ونصف</td><td>08:00 - 09:30</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h3>الأول والثاني الإعدادي (صباحي)</h3>
+                <span><i class="far fa-clock"></i> 08:00 ص</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية والخط</td><td>ساعتان ونصف</td><td>08:00 - 10:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>العلوم</td><td>ساعتان</td><td>08:00 - 10:00</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>الرياضيات</td><td>ساعتان</td><td>08:00 - 10:00</td></tr>
+                    <tr><td>الثلاثاء 19/5/2026</td><td>اللغة الأجنبية</td><td>ساعتان</td><td>08:00 - 10:00</td></tr>
+                    <tr><td>الأربعاء 20/5/2026</td><td>الدراسات الاجتماعية</td><td>ساعتان</td><td>08:00 - 10:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header" style="background: #1a3a5f;">
+                <h3>الثالث الابتدائي (مسائي)</h3>
+                <span><i class="far fa-clock"></i> 11:00 ص</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية والخط</td><td>ساعة ونصف</td><td>11:00 - 01:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>الرياضيات</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>اللغة الأجنبية</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header" style="background: #1a3a5f;">
+                <h3>الرابع والخامس والسادس الابتدائي (مسائي)</h3>
+                <span><i class="far fa-clock"></i> 11:00 ص</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية</td><td>ساعتان ونصف</td><td>11:00 - 01:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>العلوم</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>اللغة الإنجليزية</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الثلاثاء 19/5/2026</td><td>الرياضيات</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الأربعاء 20/5/2026</td><td>الدراسات الاجتماعية</td><td>ساعة ونصف</td><td>11:00 - 01:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <div class="table-header" style="background: #1a3a5f;">
+                <h3>الأول والثاني الإعدادي (مسائي)</h3>
+                <span><i class="far fa-clock"></i> 11:00 ظ</span>
+            </div>
+            <table>
+                <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>السبت 16/5/2026</td><td>اللغة العربية والخط</td><td>ساعتان ونصف</td><td>11:00 - 01:30</td></tr>
+                    <tr><td>الأحد 17/5/2026</td><td>العلوم</td><td>ساعتان</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الاثنين 18/5/2026</td><td>الرياضيات</td><td>ساعتان</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الثلاثاء 19/5/2026</td><td>اللغة الأجنبية</td><td>ساعتان</td><td>11:00 - 01:00</td></tr>
+                    <tr><td>الأربعاء 20/5/2026</td><td>الدراسات الاجتماعية</td><td>ساعتان</td><td>11:00 - 01:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container non-gpa">
+            <div class="table-header non-gpa-header">
+                <h3>الصف الثالث الابتدائي (مواد غير مضافة)</h3>
+                 <span><i class="far fa-clock"></i> 8:00 ص</span>
+            </div>
+            <table>
+                  <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>الإثنبن 11/5/2026</td><td>التربية الدينية</td><td>ساعة ونصف</td><td>8:00 - 9:30</td></tr>
+                    <tr><td>الإثنين 11/5/2026</td><td>لغة أجنبية اولى (مستوى رفيع)</td><td>ساعة ونصف</td><td>10:00 - 11:30</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container non-gpa">
+            <div class="table-header non-gpa-header">
+                <h3>الرابع والخامس والسادس (مواد غير مضافة)</h3>
+                 <span><i class="far fa-clock"></i> 8:00 ص</span>
+            </div>
+            <table>
+                
+              <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>الإثنين 11/5/2026</td><td>تكنولوجيا المعلومات (ICT)</td><td>ساعة ونصف</td><td>8:00 - 9:30</td></tr>
+                  <tr><td>الإثنين 11/5/2026</td><td>اللغة الاجنبية الاولى ( مستوى رفيع ) الصف الرابع الابتدائي  </td><td>ساعة ونصف</td><td>10:00 - 11:30</td></tr>
+                    <tr><td>الإثنين 11/5/2026</td><td>اللغة الاجنبية الاولى ( مستوى رفيع ) الصف الرابع و الخامس الابتدائي</td><td>ساعتان</td><td>10:00 - 12:00</td></tr>
+                    <tr><td>الثلاثاء 12/5/2026</td><td>التربية الدينية</td><td>ساعة ونصف</td><td>8:00 - 9:30</td></tr>
+                    <tr><td>الثلاثاء 12/5/2026</td><td>لغة أجنبية ثانية (مستوى رفيع)</td><td>ساعة و نصف</td><td>10:00 - 11:30</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container non-gpa">
+            <div class="table-header non-gpa-header">
+                <h3>الأول والثاني الإعدادي (مواد غير مضافة)</h3>
+                 <span><i class="far fa-clock"></i> 8:00 ص</span>
+            </div>
+            <table>
+                  <thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الزمن</th><th>من - إلى</th></tr></thead>
+                <tbody>
+                    <tr><td>الثلاثاء 12/5/2026</td><td>التربية الدينية</td><td>ساعة ونصف</td><td>8:00 - 9:30</td></tr>
+                    <tr><td>الثلاثاء 12/5/2026</td><td>الكمبيوتر وتكنولوجيا المعلومات</td><td>ساعة</td><td>10:00 - 11:00</td></tr>
+                   <tr><td>الثلاثاء 12/5/2026</td><td>اللغة الاجنبية الثانية</td><td>ساعة ونصف</td><td>11:30 - 1:00</td></tr>
+                    <tr><td>الاربعاء 13/5/2026</td><td>التربية الفنية</td><td>ساعتان</td><td>8:00 - 10:00</td></tr>
+                  <tr><td>الاربعاء 13/5/2026</td><td>التربية الرياضية</td><td>ساعة</td><td>10:30 - 11:30</td></tr>
+                    <tr><td>الاربعاء 13/5/2026</td><td>لغة أجنبية اولى (مستوى رفيع)</td><td>ساعتان</td><td>10:30 - 12:30</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        <img src="mm.jpeg" alt="Logo" style="width: 70px; margin-bottom: 15px;">
+        <br>
+        <a href="https://www.facebook.com/share/1bDMCJfkeU/" class="social-card" target="_blank">
+            <i class="fab fa-facebook"></i>
+            <strong>الصفحة الرسمية للمدرسة على فيسبوك</strong>
+        </a>
+        <div class="rights">
+            <p>جميع الحقوق محفوظة لمدرسة مجمع أبي بكر الصديق للتعليم الأساسي &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function searchStudent() {
+            const name = document.getElementById('student-name').value;
+            const stage = document.getElementById('student-stage').value;
+            const btn = document.getElementById('search-btn');
+
+            if (name === "" || stage === "") { 
+                alert("برجاء إدخال اسم الطالب واختيار الصف"); 
+                return; 
+            }
+
+            // محاكاة تحميل البيانات
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري استخراج البيانات...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // ملء البيانات
+                document.getElementById('result-display').style.display = 'none';
+                document.getElementById('res-name').innerText = name;
+                document.getElementById('res-stage-text').innerText = stage;
+                document.getElementById('res-seat').innerText = "2026" + Math.floor(Math.random() * 900);
+                document.getElementById('res-center').innerText = "مبنى المدرسة الرئيسي";
+                document.getElementById('res-room').innerText = "لجنة " + (Math.floor(Math.random() * 20) + 1);
+                
+                // عرض القسم
+                document.getElementById('result-display').style.display = "block";
+                
+                // إعادة الزر لحالته
+                btn.innerHTML = '<i class="fas fa-search"></i> عرض بيانات اللجنة ورقم الجلوس';
+                btn.disabled = false;
+
+                // تحريك الصفحة للنتيجة
+                document.getElementById('result-display').scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        }
+    </script>
+</body>
+</html>
